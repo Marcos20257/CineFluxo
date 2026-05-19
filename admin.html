@@ -1,0 +1,68 @@
+<!-- ================== ADMIN (admin.html) ================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin CineFluxo</title>
+<style>
+body{background:#111;color:#fff;font-family:Poppins;padding:30px}
+input,button{padding:10px;margin:5px;border-radius:8px;border:none}
+button{background:red;color:#fff}
+</style>
+</head>
+<body>
+
+
+<h2>Admin - Adicionar Filme</h2>
+
+
+<input id="t" placeholder="Título"><br>
+<input id="i" placeholder="Imagem URL"><br>
+<input id="v" placeholder="Vídeo URL"><br>
+<input id="d" placeholder="Descrição"><br>
+
+
+<button onclick="login()">Entrar</button>
+<button onclick="addFilme()">Adicionar Filme</button>
+
+
+<script>
+const senhaAdmin = "1234";
+let logado = false;
+
+
+function login(){
+  const s = prompt("Senha:");
+  if(s === senhaAdmin){
+    logado = true;
+    alert("Logado com sucesso");
+  }else{
+    alert("Senha errada");
+  }
+}
+
+
+function addFilme(){
+  if(!logado) return alert("Faça login primeiro");
+
+
+  let filmes = JSON.parse(localStorage.getItem("filmes")) || [];
+
+
+  filmes.push({
+    title:t.value,
+    img:i.value,
+    video:v.value,
+    desc:d.value
+  });
+
+
+  localStorage.setItem("filmes", JSON.stringify(filmes));
+  alert("Filme adicionado!");
+}
+</script>
+
+
+</body>
+</html>
